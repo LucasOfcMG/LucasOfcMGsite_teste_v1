@@ -18,7 +18,7 @@
     }
 
     button {
-      background-color: #ff000d;
+      background-color: #e50914;
       color: #ffffff;
       border: none;
       padding: 12px 24px;
@@ -30,11 +30,45 @@
     button:hover {
       background-color: #b20710;
     }
+
+    #overlay-foto {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.92);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    #overlay-foto img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
   </style>
 </head>
 <body>
-  <h1>Olá, Luiza!</h1>
-  <p>Esse é o meu primeiro site treinando Front-end.</p>
-  <button>Clique aqui</button>
+  <h1 id="titulo">Olá, LUIZA!</h1>
+  <p id="mensagem">Esse é o meu primeiro site treinando Front-end.</p>
+  <button onclick="mudarTexto()">Clique aqui</button>
+
+  <div id="overlay-foto" onclick="fecharFoto()">
+    <img src="57fe18529703399df7926d81eed67ff6.jpg" alt="Gorila">
+  </div>
+
+  <script>
+    function mudarTexto() {
+      document.getElementById("mensagem").innerText = "Você clicou no botão! O JavaScript funcionou!";
+      document.getElementById("overlay-foto").style.display = "flex";
+    }
+
+    function fecharFoto() {
+      document.getElementById("overlay-foto").style.display = "none";
+    }
+  </script>
 </body>
 </html>
